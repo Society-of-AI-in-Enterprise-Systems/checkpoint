@@ -14,8 +14,13 @@
 4. Run `pytest` before you open a pull request.
 5. One other person reviews before merging into `main`.
 
+## Already did some of your part?
+
+Upload it to `work/<yourname>/` (see the README for the no-code steps). Rough drafts are welcome.
+
 ## Where things go
 
+- Work you already did, and anything rough: `work/<yourname>/`
 - Exploration: `notebooks/<yourname>/`
 - Code other people will use: `src/checkpoint/` with a test in `tests/`
 - Decisions (why we chose X over Y): add a short note to `docs/decisions.md`

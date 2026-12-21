@@ -66,6 +66,21 @@ python -m checkpoint.rules data/synthetic/payments.csv
 pytest
 ```
 
+## Already did some of your part?
+
+Add it, even if it's rough. Put it in your own folder under [`work/`](work/) (for example `work/michael/`).
+
+**Easiest way (no coding needed):**
+
+1. Open your folder on GitHub, like `work/michael`.
+2. Click **Add file**, then **Upload files**.
+3. Drag in your docs, notebooks, slides or code.
+4. At the bottom, choose **Create a new branch**, then **Propose changes**, and open the pull request.
+
+Then fill in the short table in your folder's README: what each file is and whether it's a draft or done.
+
+You need to be added to the repo first. Ask Daniel.
+
 ## How to contribute
 
 Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Short version: one branch per person, small pull requests, no real business data, no secrets.
