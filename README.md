@@ -11,20 +11,20 @@ Small businesses are hit hardest by payment fraud and have the fewest controls. 
 | Stage | What it means | Status |
 | --- | --- | --- |
 | 0. Repo and synthetic data | Shared code base, fake payment data with planted fraud | In progress |
-| 1. Rule checks | Simple, explainable checks (duplicates, bank changes, outliers) | Started (`src/checkpoint/rules.py`) |
+| 1. Rule checks | The 5 checks: changed bank details, new vendor with a large bill, unusual amount, duplicate invoice, lookalike vendor name | Started (`src/checkpoint/rules.py`) |
 | 2. Model | A model that learns risk from features, compared against rules | Not started |
 | 3. Review screen | A simple page where an owner sees flagged payments and why | Not started |
 | 4. Real-world test | Run on a real business's payments, with permission | Not started |
 
 ### First baseline (2026-12-21)
 
-On 5,000 synthetic payments with 150 planted fraud cases, the five starter rules catch 100% of the fraud and flag 3.1% of payments (96.8% of flags are real fraud).
+On 5,000 synthetic payments with 150 planted fraud cases, the 5 checks catch 97.3% of the fraud and flag 3.0% of payments (97.3% of flags are real fraud). The 4 misses are new-vendor bills that weren't big enough to count as "large."
 
 **That number is too good to trust.** The planted fraud is obvious on purpose. The next job is harder fraud that looks like real life:
 
 - invoices inflated by 15–40%, not 4–10x
 - a bank change that sticks for several payments
-- fake vendors with names one letter off from real ones
+- fake vendors that pass a name check (a whole new name, not one letter off)
 - normal payments that look odd but aren't (a real one-time big order)
 
 The rules need to keep working once the data gets realistic, and the model (stage 2) has to beat them.

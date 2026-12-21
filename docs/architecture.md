@@ -27,15 +27,15 @@ Every part of the code uses these column names. Change them only by pull request
 | `is_fraud` | int (0/1) | Synthetic data only: the planted answer, for testing |
 | `fraud_type` | string | Synthetic data only: which kind of fraud was planted |
 
-## Starter rules (in `src/checkpoint/rules.py`)
+## The 5 version-1 checks (in `src/checkpoint/rules.py`)
 
 | Rule | Flags when | Why it matters |
 | --- | --- | --- |
 | Duplicate invoice | Same vendor + invoice number, or same vendor + amount within 7 days | Double billing and double payment |
 | Bank account changed | A vendor's destination account differs from its usual one | The classic vendor-impersonation scam |
 | Amount outlier | Amount is far above that vendor's normal range | Inflated or fake invoices |
-| Unknown vendor | Vendor not in the approved vendor list | Fake vendors set up to receive money |
-| Weekend payment | Scheduled on a Saturday or Sunday | Rushed payments that skip normal review |
+| New vendor, large bill | A vendor not on the approved list, with an amount in the business's top 10% | Fake vendors set up to receive one big payment |
+| Lookalike vendor name | Name almost matches a known vendor ("Acrne" vs "Acme") but it's a different vendor | Impersonation that a busy owner won't notice |
 
 ## How we measure (owned by the measurement lead)
 

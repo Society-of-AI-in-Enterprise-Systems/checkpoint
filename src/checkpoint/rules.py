@@ -11,6 +11,7 @@ Run on a CSV:
 from __future__ import annotations
 
 import argparse
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import pandas as pd
@@ -19,8 +20,8 @@ REASONS = {
     "duplicate_invoice": "Looks like a repeat of an earlier payment to this vendor",
     "bank_account_changed": "Paying a bank account this vendor doesn't normally use",
     "amount_outlier": "Much larger than this vendor's usual amount",
-    "unknown_vendor": "Vendor is not on the approved vendor list",
-    "weekend_payment": "Scheduled on a weekend, outside normal review",
+    "new_vendor_large_bill": "First payment to a new vendor, and it's a large one",
+    "lookalike_vendor_name": "Vendor name looks almost like a known vendor, but it's a different vendor",
 }
 
 
@@ -53,16 +54,58 @@ def amount_outlier(df: pd.DataFrame, multiple: float = 3.0) -> pd.Series:
     return (counts >= 5) & (df["amount"] > multiple * median)
 
 
-def unknown_vendor(df: pd.DataFrame, vendors: pd.DataFrame | None = None) -> pd.Series:
-    """Vendor is not on the approved list (needs a vendor list to work)."""
-    if vendors is None:
-        return pd.Series(False, index=df.index)
-    return ~df["vendor_id"].isin(vendors["vendor_id"])
+def new_vendor_large_bill(
+    df: pd.DataFrame, vendors: pd.DataFrame | None = None, large_quantile: float = 0.90
+) -> pd.Series:
+    """A large payment to a vendor that isn't on the approved list.
+
+    Without a vendor list, a vendor's first payment in the data counts as new.
+    "Large" means at or above the business's own 90th percentile of payment amounts.
+    """
+    large = df["amount"] >= df["amount"].quantile(large_quantile)
+    if vendors is not None:
+        is_new = ~df["vendor_id"].isin(vendors["vendor_id"])
+    else:
+        order = pd.to_datetime(df["payment_date"]).rank(method="first")
+        is_new = order == order.groupby(df["vendor_id"]).transform("min")
+    return is_new & large
 
 
-def weekend_payment(df: pd.DataFrame) -> pd.Series:
-    """Scheduled on Saturday or Sunday."""
-    return pd.to_datetime(df["payment_date"]).dt.dayofweek >= 5
+def _known_names(df: pd.DataFrame, vendors: pd.DataFrame | None) -> pd.DataFrame:
+    if vendors is not None and "vendor_name" in vendors.columns:
+        return vendors[["vendor_id", "vendor_name"]].drop_duplicates()
+    counts = df.groupby("vendor_id").size()
+    established = counts[counts >= 5].index
+    return df[df["vendor_id"].isin(established)][["vendor_id", "vendor_name"]].drop_duplicates()
+
+
+def _norm(name: str) -> str:
+    return "".join(ch for ch in str(name).lower() if ch.isalnum())
+
+
+def lookalike_vendor_name(
+    df: pd.DataFrame, vendors: pd.DataFrame | None = None, threshold: float = 0.85
+) -> pd.Series:
+    """Vendor name is very close to a known vendor's name, but the vendor ID is different.
+
+    Catches "Acme Supply" vs "Acrne Supply" or "Acme Supply Co" vs "Acme Supplies Co".
+    """
+    known = _known_names(df, vendors)
+    known_pairs = [(vid, _norm(name)) for vid, name in zip(known["vendor_id"], known["vendor_name"])]
+
+    cache: dict[tuple[str, str], bool] = {}
+
+    def check(vid: str, name: str) -> bool:
+        key = (vid, name)
+        if key not in cache:
+            n = _norm(name)
+            cache[key] = any(
+                kid != vid and kn != n and SequenceMatcher(None, n, kn).ratio() >= threshold
+                for kid, kn in known_pairs
+            )
+        return cache[key]
+
+    return pd.Series([check(v, n) for v, n in zip(df["vendor_id"], df["vendor_name"])], index=df.index)
 
 
 def run_all(df: pd.DataFrame, vendors: pd.DataFrame | None = None) -> pd.DataFrame:
@@ -72,8 +115,8 @@ def run_all(df: pd.DataFrame, vendors: pd.DataFrame | None = None) -> pd.DataFra
             "duplicate_invoice": duplicate_invoice(df),
             "bank_account_changed": bank_account_changed(df, vendors),
             "amount_outlier": amount_outlier(df),
-            "unknown_vendor": unknown_vendor(df, vendors),
-            "weekend_payment": weekend_payment(df),
+            "new_vendor_large_bill": new_vendor_large_bill(df, vendors),
+            "lookalike_vendor_name": lookalike_vendor_name(df, vendors),
         },
         index=df.index,
     )
