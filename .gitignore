@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Secrets
+.env
+*.key
+
+# Data: never commit real data; regenerate synthetic data
+data/raw/
+data/real/
+data/synthetic/*.csv
+data/synthetic/*.parquet
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
