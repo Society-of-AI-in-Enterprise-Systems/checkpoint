@@ -1,6 +1,6 @@
 # Checkpoint roles
 
-These match the role packets sent to the team in November 2026. Each packet has the full details: your core job, your frontier lane, your learning path and your partner.
+These match the role packets sent to the team in November 2026, plus Chris, who joined in December. Each packet has the full details: your core job, your frontier lane, your learning path and your partner.
 
 | Person | Background | Core job | Frontier lane |
 | --- | --- | --- | --- |
@@ -12,6 +12,7 @@ These match the role packets sent to the team in November 2026. Each packet has 
 | Tasnia | MSIS, vibe coder | Alert screen: what the owner sees and clicks | Agentic commerce: AI agents that buy on a business's behalf |
 | Michael | Accounting, forensic audit | Fraud playbook: which schemes we catch and how | Know Your Agent: checking who an AI agent is before it pays |
 | Ivan | Finance | Business case: what fraud costs vs. what Checkpoint costs | Rail economics: what each payment method costs |
+| Chris | MSIS, AI and analytics | Analyst: what the checks catch and miss, explained in charts | Dashboards owners can read in 10 seconds |
 
 ## How the pieces connect
 
