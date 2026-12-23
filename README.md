@@ -2,7 +2,7 @@
 
 **An AI "second look" on small-business vendor payments, before the money leaves.**
 
-Checkpoint is the AABS (Applied AI in Business & Society, Cal State LA) fintech flagship project. A small business is about to pay a vendor. Checkpoint scores that payment for risk (duplicate invoices, changed bank details, unusual amounts, unknown vendors) and flags the risky ones for a human to review before anything is sent.
+Checkpoint is the AABS (Applied AI in Business & Society, Cal State LA) fintech flagship project. A small business is about to pay a vendor. Checkpoint scores that payment for risk (changed bank details, large bills from new vendors, unusual amounts, duplicate invoices, lookalike vendor names) and flags the risky ones for a human to review before anything is sent.
 
 Small businesses are hit hardest by payment fraud and have the fewest controls. Checkpoint is built for them.
 
