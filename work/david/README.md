@@ -1,4 +1,4 @@
-# David: Tech lead, shared data model, Agent Gateway
+# David: Tech lead, Agent Gateway
 
 Drop what you've already done here: notes, docs, notebooks, slides, code, screenshots. Any format is fine.
 
