@@ -8,7 +8,7 @@ These match the role packets sent to the team in November 2026, plus Chris, who 
 | David | Computer science, ML | Tech lead: shared data model, code structure | Agent Gateway: AI agents pass the same check before they spend |
 | Brian | Finance and CIS | QuickBooks backend: pulling bills and vendors in | Stablecoin rail: matching blockchain payments back to the books |
 | Jared | CIS, data synthesis, MLOps | Fake data: realistic payments with planted fraud | Red team: attacks that run on every code change |
-| Jeanette | MS business analytics | Scoring and models: risk score for each payment | Agent-behavior models |
+| Jenette | MS business analytics | Scoring and models: risk score for each payment | Agent-behavior models |
 | Tasnia | MSIS, vibe coder | Alert screen: what the owner sees and clicks | Agentic commerce: AI agents that buy on a business's behalf |
 | Michael | Accounting, forensic audit | Fraud playbook: which schemes we catch and how | Know Your Agent: checking who an AI agent is before it pays |
 | Ivan | Finance | Business case: what fraud costs vs. what Checkpoint costs | Rail economics: what each payment method costs |
@@ -17,7 +17,7 @@ These match the role packets sent to the team in November 2026, plus Chris, who 
 ## How the pieces connect
 
 - Everyone works off David's shared data model (see `architecture.md`).
-- Michael's playbook says what to catch, Jared's data plants it, Jeanette's scoring catches it, and Tasnia's screen shows it.
+- Michael's playbook says what to catch, Jared's data plants it, Jenette's scoring catches it, and Tasnia's screen shows it.
 - Roles start independent and hand off at set points, so nobody waits on anyone to begin.
 
 ## Weekly rhythm

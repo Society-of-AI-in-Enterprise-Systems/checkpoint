@@ -1,4 +1,4 @@
-# Jeanette: Scoring and models, agent-behavior models
+# Jenette: Scoring and models, agent-behavior models
 
 Drop what you've already done here: notes, docs, notebooks, slides, code, screenshots. Any format is fine.
 
